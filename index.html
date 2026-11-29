@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ERUDIT">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>ERUDIT — территория знаний</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ERUDIT, главная"><span class="brand-mark">Э</span><span>ERUDIT</span></a>
+      <button class="icon-button" id="installBtn" aria-label="Установить приложение" title="Установить приложение">＋</button>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="eyebrow">ТВОЯ ТЕРРИТОРИЯ ЗНАНИЙ</div>
+        <h1>Расширяй<br>горизонты<span class="rose">.</span></h1>
+        <p class="lead">Небольшие открытия каждый день. Большая картина мира постепенно складывается из деталей.</p>
+
+        <div class="stats-row">
+          <div class="stat"><strong id="doneCount">0</strong><span>уроков пройдено</span></div>
+          <div class="stat"><strong id="savedCount">0</strong><span>в избранном</span></div>
+          <div class="stat"><strong>10</strong><span>направлений</span></div>
+        </div>
+
+        <div class="section-head"><div><div class="eyebrow">РЕКОМЕНДУЕМ</div><h2>Урок дня</h2></div><span class="duration">7 МИН</span></div>
+        <article class="feature-card" id="featuredCard">
+          <div class="feature-top"><span class="feature-icon">✺</span><span class="tag">ИСТОРИЯ</span></div>
+          <div class="feature-copy">
+            <h3>Почему Возрождение изменило Европу?</h3>
+            <p>Как интерес к античности повлиял на искусство, науку и представление о человеке.</p>
+          </div>
+          <button class="light-button" data-lesson="renaissance">Начать урок <span>↗</span></button>
+        </article>
+
+        <div class="section-head"><h2>Открывай направления</h2><button class="text-button" data-tab="catalog">Все темы</button></div>
+        <div class="topic-grid" id="homeTopics"></div>
+
+        <div class="section-head"><h2>Продолжай исследовать</h2><button class="text-button" data-tab="catalog">Все уроки</button></div>
+        <div class="lesson-list" id="homeLessons"></div>
+      </section>
+
+      <section id="catalog" class="screen">
+        <div class="eyebrow">БИБЛИОТЕКА</div>
+        <h1>Выбирай,<br>что изучать<span class="rose">.</span></h1>
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти тему или урок"></label>
+        <h2 class="subheading">Направления</h2>
+        <div class="topic-grid" id="allTopics"></div>
+        <h2 class="subheading">Все уроки</h2>
+        <div class="lesson-list" id="allLessons"></div>
+      </section>
+
+      <section id="games" class="screen">
+        <div class="eyebrow">ТРЕНИРОВКА УМА</div>
+        <h1>Поиграем<br>со знаниями<span class="rose">?</span></h1>
+        <p class="lead">Короткие вопросы помогают закрепить идеи и заметить, что хочется изучить глубже.</p>
+        <div class="game-card">
+          <div class="game-symbol">✳</div>
+          <h2>Блиц-викторина</h2>
+          <p>Выбери тему и ответь на вопрос. Никаких оценок, только любопытство.</p>
+          <select id="quizSelect" aria-label="Выбрать тему"></select>
+          <button class="primary-button" id="startQuiz">Начать викторину <span>→</span></button>
+        </div>
+        <div class="stats-row game-stats">
+          <div class="stat"><strong id="correctCount">0</strong><span>верных ответов</span></div>
+          <div class="stat"><strong id="attemptCount">0</strong><span>попыток</span></div>
+        </div>
+      </section>
+
+      <section id="profile" class="screen">
+        <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+        <h1>Твой<br>прогресс<span class="rose">.</span></h1>
+        <div class="progress-card">
+          <div class="progress-top"><div><h2>Путь эрудита</h2><p id="progressLabel">0 из 7 доступных уроков</p></div><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><strong id="profileDone">0</strong><span>пройдено</span></div>
+          <div class="stat"><strong id="profileSaved">0</strong><span>сохранено</span></div>
+          <div class="stat"><strong id="profileCorrect">0</strong><span>верно</span></div>
+        </div>
+        <div class="section-head"><h2>Избранное</h2></div>
+        <div class="lesson-list" id="savedLessons"></div>
+        <p class="fineprint">ERUDIT · Версия 1.0<br>Знания расширяют границы возможного.</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Основная навигация">
+      <button class="tab active" data-tab="home"><span>⌂</span><small>Сегодня</small></button>
+      <button class="tab" data-tab="catalog"><span>▦</span><small>Каталог</small></button>
+      <button class="tab" data-tab="games"><span>✳</span><small>Игры</small></button>
+      <button class="tab" data-tab="profile"><span>◉</span><small>Профиль</small></button>
+    </nav>
+  </div>
+
+  <div class="modal hidden" id="lessonModal" role="dialog" aria-modal="true" aria-label="Урок">
+    <div class="modal-panel">
+      <button class="close-button" data-close>×</button>
+      <div id="lessonContent"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="quizModal" role="dialog" aria-modal="true" aria-label="Викторина">
+    <div class="modal-panel quiz-panel">
+      <button class="close-button" data-close>×</button>
+      <div id="quizContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
